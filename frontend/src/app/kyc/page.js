@@ -13,7 +13,7 @@ export default function KYCPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [kycStatus, setKycStatus] = useState(null);
-  const [form, setForm] = useState({ nic_number: '', date_of_birth: '', address: '', bank_name: '', bank_branch: '', bank_account_number: '' });
+  const [form, setForm] = useState({ nic_number: '', full_legal_name: '', date_of_birth: '', phone_number: '', address: '', bank_name: '', bank_branch: '', bank_account_number: '' });
 
   const fetchKycStatus = async () => {
     try {
@@ -83,8 +83,12 @@ export default function KYCPage() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div><label className="block text-sm font-medium mb-1.5">Full Legal Name</label><input name="full_legal_name" value={form.full_legal_name} onChange={handleChange} required className="w-full px-4 py-2.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/50" placeholder="As per NIC" /></div>
           <div><label className="block text-sm font-medium mb-1.5">NIC Number</label><input name="nic_number" value={form.nic_number} onChange={handleChange} required className="w-full px-4 py-2.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/50" placeholder="e.g., 200012345678" /></div>
-          <div><label className="block text-sm font-medium mb-1.5">Date of Birth</label><input name="date_of_birth" type="date" value={form.date_of_birth} onChange={handleChange} required className="w-full px-4 py-2.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/50" /></div>
+          <div className="grid grid-cols-2 gap-4">
+            <div><label className="block text-sm font-medium mb-1.5">Date of Birth</label><input name="date_of_birth" type="date" value={form.date_of_birth} onChange={handleChange} required className="w-full px-4 py-2.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/50" /></div>
+            <div><label className="block text-sm font-medium mb-1.5">Phone Number</label><input name="phone_number" value={form.phone_number} onChange={handleChange} required className="w-full px-4 py-2.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/50" placeholder="+94 7X XXX XXXX" /></div>
+          </div>
           <div><label className="block text-sm font-medium mb-1.5">Address</label><textarea name="address" value={form.address} onChange={handleChange} required rows={2} className="w-full px-4 py-2.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none" placeholder="Full address" /></div>
           <div className="grid grid-cols-2 gap-4">
             <div><label className="block text-sm font-medium mb-1.5">Bank Name</label><input name="bank_name" value={form.bank_name} onChange={handleChange} className="w-full px-4 py-2.5 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/50" placeholder="e.g., BOC" /></div>
